@@ -145,12 +145,30 @@ footer{font-size:.85rem;color:var(--muted)}
 </header>
 
 <nav class="index" aria-label="Sections">
+  <a href="#handle"><span class="eyebrow">Field skills</span><b>What I handle</b><small>Leaks, pressure, flow, sensors, DAQ</small></a>
   <a href="#spray"><span class="eyebrow">Research · Sep 2026 to now</span><b>Spray cooling test rig</b><small>Shelved project to working rig in one semester</small></a>
   <a href="#microchannel"><span class="eyebrow">Research · 2026</span><b>Microchannel thermal-hydraulics</b><small>NURETH-22 abstract accepted</small></a>
   <a href="#coldplate"><span class="eyebrow">CFD · Nov 2026</span><b>Liquid cold plate in Icepak</b><small>1,000 W chip, self-taught</small></a>
   <a href="#asme"><span class="eyebrow">ASME · two seasons</span><b>Competition robots</b><small>Running-gear lead, climb concept owner</small></a>
   <a href="#more"><span class="eyebrow">Leadership · industry</span><b>Clubs and internship</b><small>Music Production, SASE, Burnout Mugs</small></a>
 </nav>
+
+<section class="proj" id="handle">
+  <span class="eyebrow">Hands-on troubleshooting</span>
+  <h2>What I handle: inspect, troubleshoot, fix, retest</h2>
+  <p>Most of my lab work is keeping water-cooled hardware running: finding leaks, getting pressure and flow right, and making sure sensors and data acquisition tell the truth. Each case below is one I worked myself, written as symptom, root cause, fix and retest. How I work: follow the procedure exactly, and find the root cause before rerunning.</p>
+  <div class="probs">
+    <div><h4>Leaking enclosure</h4><span class="k">Symptom</span><p>Water escaping at the seams of the spray chamber.</p><span class="k">Root cause</span><p>A shelved, half-built box with seams that were never sealed.</p><span class="k fix">Fix</span><p>Took it apart, rebuilt it by hand and sealed every seam with silicone.</p><span class="k fix">Retest</span><p>Leak-tested before moving on; runs leak-free with the spray on.</p><span class="status" style="align-self:flex-start">Fixed</span></div>
+    <div><h4>Leak at the mounting screws</h4><span class="k">Symptom</span><p>Water getting past the bolt holes under the copper block.</p><span class="k">Root cause</span><p>No seal between the block flange and the wet chamber floor.</p><span class="k fix">Fix</span><p>Added an O-ring face groove and picked a heat- and water-rated Aflas O-ring; v2 moves the screws to blind holes from below.</p><span class="k fix">Retest</span><p>Ran the spray again: no leaks.</p><span class="status" style="align-self:flex-start">Fixed</span></div>
+    <div><h4>Gas supply to the spray</h4><span class="k">Symptom</span><p>A new spray system that had to deliver steady pressure to the water tank and nozzle.</p><span class="k">Root cause</span><p>Needed a regulated supply and tight lines from the nitrogen cylinder.</p><span class="k fix">Fix</span><p>Installed the regulator (25 to 500 psig), ran the lines and connected the nozzle.</p><span class="k fix">Retest</span><p>Inspected fittings and pressures and retested until the spray ran steady.</p><span class="status" style="align-self:flex-start">Fixed</span></div>
+    <div><h4>Flow readings that look fine but aren't</h4><span class="k">Symptom</span><p>Air flow runs past the top of its meter; the water float barely leaves the bottom.</p><span class="k">Root cause</span><p>Both flowmeters were sized for the wrong range.</p><span class="k fix">Fix</span><p>Sizing replacement meters so normal flow sits mid-scale.</p><span class="k fix">Retest</span><p>Check that readings sit mid-scale before any boiling run.</p><span class="status prog" style="align-self:flex-start">In progress</span></div>
+    <div><h4>Sensor positions off the drawing</h4><span class="k">Symptom</span><p>Two thermocouple holes in the first block came out at the wrong depth.</p><span class="k">Root cause</span><p>Machining error on two holes.</p><span class="k fix">Fix</span><p>Recorded where every hole actually ended up and dropped the two bad ones.</p><span class="k fix">Retest</span><p>Data uses real sensor positions, not the drawing's.</p><span class="status" style="align-self:flex-start">Fixed</span></div>
+    <div><h4>DAQ not connecting</h4><span class="k">Symptom</span><p>NI MAX finds the cDAQ-9184 chassis over Ethernet, but adding it fails (error -201401) and Hardware Manager can't reach it.</p><span class="k">Root cause</span><p>Network-side: hostname lookup on a direct link-local connection.</p><span class="k fix">Fix</span><p>Working through link-local IP settings, firewall rules and the chassis reservation.</p><span class="k fix">Retest</span><p>Goal: clean, steady thermocouple readings logged before the first runs.</p><span class="status prog" style="align-self:flex-start">In progress</span></div>
+    <div><h4>Air and leaks in a high-pressure loop</h4><span class="k">Symptom</span><p>Air pockets or slow leaks would skew flow and temperature data in the microchannel loop.</p><span class="k">Root cause</span><p>Trapped air after filling; joints that only leak under pressure.</p><span class="k fix">Fix</span><p>Pneumatic leak check to about 1,000 psi with a hold, controlled bleed-down, then vacuum and fill.</p><span class="k fix">Retest</span><p>Same checks before every run, so nothing outside the test changes the data.</p><span class="status prog" style="align-self:flex-start">Routine</span></div>
+    <div><h4>Degrading camera data</h4><span class="k">Symptom</span><p>Late frames in a repeat micro-PIV set got worse over time.</p><span class="k">Root cause</span><p>Tracer particles settling onto the channel floor.</p><span class="k fix">Fix</span><p>Traced the cause and flagged those frames instead of trusting them.</p><span class="k fix">Retest</span><p>Repeat set compared against the first for repeatability.</p><span class="status" style="align-self:flex-start">Fixed</span></div>
+  </div>
+</section>
+<hr>
 
 <!-- 1 SPRAY -->
 <section class="proj" id="spray">
