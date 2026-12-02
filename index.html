@@ -84,6 +84,40 @@ td.num{font-family:var(--f-mono)}
 .lessons{border-left:3px solid var(--copper);padding:4px 0 4px 16px;display:flex;flex-direction:column;gap:6px}
 hr{border:0;border-top:1px solid var(--line);margin:0}
 footer{font-size:.85rem;color:var(--muted)}
+.thread{font-family:var(--f-display);font-size:1.25rem;font-weight:600;color:var(--copper);margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:.9rem}
+.facts div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:10px 14px}
+.facts b{display:block;font-family:var(--f-mono);font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.story div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.story .when{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.mission{background:var(--cool-soft);border-radius:6px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.steps{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:22px;counter-reset:st}
+.steps>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;align-items:start;counter-increment:st}
+@media (max-width:640px){.steps>li{grid-template-columns:1fr}}
+.steps .stepimgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
+.steps .stepimgs{grid-template-columns:repeat(auto-fill,minmax(120px,170px))}
+.steps .stepimgs img{aspect-ratio:3/4;object-fit:cover}
+.steps h4{font-family:var(--f-display);font-size:1.15rem;margin:0 0 4px}
+.steps h4::before{content:counter(st) ". ";color:var(--copper)}
+.steps .dur{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.steps ul{margin-top:6px}
+.probs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.probs div{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.probs h4{font-family:var(--f-display);font-size:1.08rem;margin:0}
+.probs .k{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.probs .k.fix{color:var(--cool)}
+.callout{border:2px solid var(--copper);border-radius:8px;padding:16px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:start}
+@media (max-width:640px){.callout{grid-template-columns:1fr}}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;counter-reset:ln}
+.learn div{border-top:3px solid var(--copper);padding-top:10px;display:flex;flex-direction:column;gap:4px;counter-increment:ln}
+.learn h4{font-family:var(--f-display);font-size:1.1rem;margin:0}
+.learn h4::before{content:counter(ln) "  ";color:var(--copper)}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.flow figure img{aspect-ratio:3/4;object-fit:cover}
+.flow .lbl{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--copper)}
+.org{display:flex;flex-direction:column;gap:10px}
+.org h3 small{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;color:var(--muted);font-weight:400;margin-left:6px}
 </style>
 
 </head>
@@ -95,11 +129,13 @@ footer{font-size:.85rem;color:var(--muted)}
     <img class="headshot" src="img/headshot.jpg" alt="Headshot of Yipu (Sam) Li">
     <h1>Yipu (Sam) Li</h1>
   </div>
-  <p class="tag">I build and run thermal-fluid test rigs. As an undergraduate research fellow in Dr. Yue Jin's nuclear thermal-hydraulics lab, I lead the spray cooling boiling rig from design through build, and I run microchannel and flow-boiling tests. I'm heading toward advanced nuclear and electronics cooling.</p>
+  <p class="tag">I build and run thermal-fluid test rigs. As an undergraduate research fellow in Dr. Yue Jin's heat transfer lab, I took over a shelved spray cooling project and brought it to a working, leak-free rig in one semester. I also help run a high-pressure microchannel loop, and I taught myself CFD.</p>
+  <p class="thread">A thread through my work: I go where my effort makes the most difference.</p>
   <ul class="highlights">
-    <li><b>Test rig lead:</b> designed and hand-built the lab's spray cooling boiling rig, from CAD to sourcing to assembly</li>
+    <li><b>Test rig owner:</b> took a half-built, leaking spray cooling rig and got it to a steady, leak-free spray ahead of schedule</li>
     <li><b>Conference research:</b> co-author, NURETH-22 microchannel paper (abstract accepted); micro-PIV and thermal testing</li>
-    <li><b>Self-taught CFD:</b> Ansys Icepak cold plate model at 1,000 W, 84.8 °C peak, energy balance closed within 0.1%</li>
+    <li><b>Self-taught CFD:</b> Ansys Icepak cold plate at 1,000 W; raising flow cut peak chip temperature by 6.1 °C</li>
+    <li><b>Leadership:</b> President, MU Music Production Club; Vice President, SASE; running-gear lead, ASME</li>
   </ul>
   <div class="contact">
     <a href="mailto:yyuan.digital@gmail.com">yyuan.digital@gmail.com</a>
@@ -108,151 +144,190 @@ footer{font-size:.85rem;color:var(--muted)}
   </div>
 </header>
 
-<nav class="index" aria-label="Projects">
-  <a href="#spray"><span class="eyebrow">Research · built Nov 2026</span><b>Spray cooling boiling rig</b><small>Test rig lead: design, sourcing, hand build</small></a>
+<nav class="index" aria-label="Sections">
+  <a href="#spray"><span class="eyebrow">Research · Sep 2026 to now</span><b>Spray cooling test rig</b><small>Shelved project to working rig in one semester</small></a>
   <a href="#microchannel"><span class="eyebrow">Research · 2026</span><b>Microchannel thermal-hydraulics</b><small>NURETH-22 abstract accepted</small></a>
-  <a href="#coldplate"><span class="eyebrow">CFD · Nov 2026</span><b>Liquid cold plate in Icepak</b><small>1,000 W source, 84.8 °C peak</small></a>
-  <a href="#asme"><span class="eyebrow">ASME · 2026–27</span><b>Ladder-climbing robot</b><small>Running-gear and concept lead</small></a>
+  <a href="#coldplate"><span class="eyebrow">CFD · Nov 2026</span><b>Liquid cold plate in Icepak</b><small>1,000 W chip, self-taught</small></a>
+  <a href="#asme"><span class="eyebrow">ASME · two seasons</span><b>Competition robots</b><small>Running-gear lead, climb concept owner</small></a>
+  <a href="#more"><span class="eyebrow">Leadership · industry</span><b>Clubs and internship</b><small>Music Production, SASE, Burnout Mugs</small></a>
 </nav>
 
-<!-- 1 -->
+<!-- 1 SPRAY -->
 <section class="proj" id="spray">
-  <span class="eyebrow">Advanced Flow and Heat Transfer Lab</span>
-  <h2>Spray cooling boiling test rig</h2>
+  <span class="eyebrow">Advanced Flow and Heat Transfer Lab · Dr. Yue Jin</span>
+  <h2>Spray cooling test rig: shelved project to working rig in one semester</h2>
   <dl class="meta">
-    <div><dt>Role</dt><dd>Test rig lead</dd></div>
+    <div><dt>Role</dt><dd>Owner, end to end</dd></div>
     <div><dt>Customer</dt><dd>Dr. Yue Jin (PI)</dd></div>
-    <div><dt>Tools</dt><dd>SolidWorks, machining drawings, hand tools</dd></div>
-    <div><dt>Status</dt><dd><span class="status prog">Built · commissioning next</span></dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, hand sketches, NI cDAQ, shop tools</dd></div>
+    <div><dt>Status</dt><dd><span class="status prog">Spray running · boiling runs next</span></dd></div>
   </dl>
-  <div class="two">
-    <div class="col">
-      <p>The lab needed a rig to measure spray cooling boiling curves: water sprayed onto a heated copper surface, up to critical heat flux. Dr. Jin gave me ownership of the whole rig. I took it from requirements and CAD through sourcing, machining and assembly, and built it ahead of his schedule.</p>
-      <h3>What I did</h3>
-      <ul>
-        <li>Designed 2 versions of the copper heater block in SolidWorks and made the machining drawings for both (drawing details below).</li>
-        <li>Revised the v1 drawing 3 times with the machinist to work around a 0.6" drilling-depth limit.</li>
-        <li>Caught a sealing gap in the original design and added an AS568 O-ring face groove to both versions so the block seals into the wet chamber floor.</li>
-        <li>Specified and sourced the cartridge heaters, heater junction box, chamber and high-temperature thermocouple sealants, glass viewing panel, seals and fittings. Selected Aflas O-rings for 110–150 °C steam.</li>
-        <li>Hand-built the spray chamber and plumbed nitrogen cylinders to pressurize the water tank that feeds the nozzle.</li>
-        <li>Wired DC power to the block's 7 cartridge heaters, then installed and sealed the thermocouples and O-ring joints.</li>
-      </ul>
-    </div>
-    <figure>
-      <img src="img/spray_chamber.jpg" alt="Hand-built spray chamber: aluminum extrusion frame with sealed clear panels on a table stand, with the round copper heater surface mounted flush in the center of the floor" loading="lazy">
-      <figcaption>The spray chamber I hand-built. The copper boiling surface sits flush in the center of the floor; every panel joint is sealed.</figcaption>
-    </figure>
+
+  <div class="story">
+    <div><span class="when">Aug 2026</span><p>I joined Dr. Jin's lab, which studies how to cool hot things: CPUs, GPUs, data centers and nuclear plants. I started on my PhD mentor's microchannel loop.</p></div>
+    <div><span class="when">Sep 2026</span><p>The spray cooling project had been shelved after the PhD student who was meant to run it couldn't come. It was half-built, it leaked, and a lot of it was unknown. Bringing it back meant a lot of work with no guarantee. Dr. Jin offered it, and I took it.</p></div>
   </div>
-  <div class="gallery">
+  <div class="mission">
+    <h3>The mission</h3>
+    <p>Cool a hot copper block, a stand-in for a CPU, with a fine water spray, and measure how much heat the spray can pull away. <b>Heat:</b> cartridge heaters in the copper block. <b>Spray:</b> air and DI water through one nozzle. <b>Measure:</b> thermocouples just below the surface. Dr. Jin set the goal; how to get there was up to me.</p>
+  </div>
+
+  <div class="two">
     <figure>
-      <img src="img/spray_block_machined.jpg" alt="Freshly machined copper heater block on a shop drawing: a round flange with an O-ring in its groove and a tall post with 7 cartridge heater bores" loading="lazy">
-      <figcaption>The machined copper heater block, fresh from the shop: 7 cartridge heater bores and the O-ring seated in its groove.</figcaption>
+      <video src="vid/spray_running.mp4" poster="vid/spray_running.jpg" controls muted loop playsinline preload="none" style="width:100%;max-width:340px;aspect-ratio:9/16;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#000" aria-label="Air-assisted water spray running onto the round copper heating block inside the sealed chamber"></video>
+      <figcaption>The rig running: an air-assisted spray onto the copper heating block, inside the chamber I rebuilt. Steady spray, no leaks.</figcaption>
     </figure>
-    <figure>
-      <img src="img/spray_chamber_build.jpg" alt="Spray chamber mid-build: aluminum extrusion frame with clear panels, sealant along the panel joints, and the floor plate with its center mounting hole" loading="lazy">
-      <figcaption>Mid-build: framing the chamber and sealing every panel joint by hand.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/spray_box_clamped.jpg" alt="Clear-walled spray chamber on an aluminum extrusion frame, with two C-clamps holding the top while sealant cures along the corner joints" loading="lazy">
-      <figcaption>Clamped while the sealant cures along the corner joints.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/spray_underside.jpg" alt="Underside of the chamber floor: the copper heater post with 7 cartridge heater bores, held by three rubber-padded clamps, with brass ball valves on either side" loading="lazy">
-      <figcaption>Installed: the copper post clamped under the chamber floor, with brass valves for fill and drain.</figcaption>
-    </figure>
+    <div class="col">
+      <h3>How it went</h3>
+      <p>Each stage below had to work before the next could start. I worked through them in order, checked in with Dr. Jin along the way, and pulled in the machinist and our electrical technician where they knew more than I did.</p>
+      <p>Where it is now: a second heating block and new flowmeters, then the first boiling-curve runs.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <div class="stepimgs">
+        <figure><img src="img/spray_chamber_rebuilt.jpg" alt="Rebuilt spray chamber: aluminum extrusion frame with clear panels, clamped while silicone cures" loading="lazy"><figcaption>Rebuilt and clamped while the silicone cures.</figcaption></figure>
+        <figure><img src="img/spray_chamber_build.jpg" alt="Spray chamber mid-build with sealant along the panel joints" loading="lazy"><figcaption>Sealing every panel joint by hand.</figcaption></figure>
+      </div>
+      <div><span class="dur">About 1 week</span><h4>Rebuilt the chamber</h4>
+        <ul><li>Took apart the shelved, half-built box.</li><li>Reorganized the parts and rebuilt the box by hand.</li><li>Sealed every seam with silicone.</li><li>Leak-tested before moving on.</li></ul></div>
+    </li>
+    <li>
+      <div class="stepimgs">
+        <figure><img src="img/spray_hand_sketch.jpg" alt="Hand sketch of the heating block on graph paper: flange, post and thermocouple hole positions" loading="lazy"><figcaption>My first hand sketch.</figcaption></figure>
+        <figure><img src="img/spray_block_mill.jpg" alt="Copper heating block clamped in the mill vise next to my printed drawing" loading="lazy"><figcaption>The block in the mill, next to my drawing.</figcaption></figure>
+        <figure><img src="img/spray_machinist.jpg" alt="The machinist drilling thermocouple holes in the copper block on a manual mill" loading="lazy"><figcaption>The machinist drilling my thermocouple holes.</figcaption></figure>
+      </div>
+      <div><span class="dur">About 2 weeks</span><h4>Redesigned the heating block</h4>
+        <ul><li>Started from hand sketches, then CAD in SolidWorks.</li><li>New copper block with 6 thermocouple holes at stepped depths, so we can extrapolate surface temperature.</li><li>Added an O-ring face groove and picked an Aflas O-ring rated for heat and water.</li><li>Made drawings to the shop's limits and worked with the machinist to build it.</li></ul></div>
+    </li>
+    <li>
+      <div class="stepimgs">
+        <figure><img src="img/spray_tcs_installed.jpg" alt="Copper block mounted flush in the chamber floor with a thermocouple lead running out" loading="lazy"><figcaption>Thermocouples in, block mounted in the chamber floor.</figcaption></figure>
+        <figure><img src="img/spray_underside.jpg" alt="Underside of the chamber floor: copper post with heater bores, clamps and brass drain valves" loading="lazy"><figcaption>Underneath: the copper post and brass valves for fill and drain.</figcaption></figure>
+      </div>
+      <div><span class="dur">Sensors and drain</span><h4>Instrumented and plumbed it</h4>
+        <ul><li>Installed thermocouples just below the heated surface.</li><li>Sealed the thermocouple holes with high-temperature sealant.</li><li>Picked valves and piping to drain spray water into a tub.</li><li>Ran the thermocouples into the NI DAQ.</li></ul></div>
+    </li>
+    <li>
+      <div class="stepimgs">
+        <figure><img src="img/spray_running.jpg" alt="Brass air-assisted nozzle spraying water onto the round copper surface in the chamber" loading="lazy"><figcaption>Spray on the heating block.</figcaption></figure>
+      </div>
+      <div><span class="dur">Spray system</span><h4>Got the spray working</h4>
+        <ul><li>An air tank pressurizes the DI water tank.</li><li>A separate air line feeds the same nozzle (air-assisted spray).</li><li>Aimed the spray at the top of the heating block.</li><li>Tested: steady spray, no leaks.</li></ul></div>
+    </li>
+    <li>
+      <div class="stepimgs">
+        <figure><img src="img/spray_junction_box.jpg" alt="Heater junction box with ring terminals landed on a terminal block and leads running out" loading="lazy"><figcaption>The heater junction box.</figcaption></figure>
+      </div>
+      <div><span class="dur">About 1 week</span><h4>Powered the heaters, with our electrical technician</h4>
+        <ul><li>Explained to the lab's electrical technician what the heaters needed.</li><li>The technician directed the wiring; I helped crimp ring terminals onto the heater leads.</li><li>Landed on a terminal block, jumpered in parallel, with leads out to the DC power supply.</li></ul></div>
+    </li>
+  </ol>
+
+  <h3>Problems I spotted, and how I fixed them</h3>
+  <div class="probs">
+    <div><h4>The chamber leaked</h4><span class="k">Problem</span><p>The water is expensive and gets recycled, so every leak cost us.</p><span class="k fix">Fix</span><p>Fixed it first instead of testing around it.</p></div>
+    <div><h4>No real surface temperature</h4><span class="k">Problem</span><p>The old block couldn't tell us how hot the sprayed surface was.</p><span class="k fix">Fix</span><p>Thermocouples at stepped depths, so we can extrapolate to the surface.</p></div>
+    <div><h4>Leaks at the screws</h4><span class="k">Problem</span><p>Water got past the bolt holes under the block.</p><span class="k fix">Fix</span><p>An O-ring rated for heat and water, in a groove the shop could machine.</p></div>
+    <div><h4>Wet sensors and draining</h4><span class="k">Problem</span><p>Wet sensors mean bad data, and spray water has to go somewhere.</p><span class="k fix">Fix</span><p>Sealed the sensor holes and gave the water a planned way out.</p></div>
+  </div>
+  <div class="callout">
+    <figure><img src="img/spray_flowmeters.jpg" alt="Air and water rotameters on the rig, annotated: the air flow runs past the top of its scale and the water float barely leaves the bottom" loading="lazy"><figcaption>The two flowmeters, annotated.</figcaption></figure>
+    <div class="col">
+      <span class="eyebrow">Spotting it is half the fix</span>
+      <h3>Wrong-size flowmeters</h3>
+      <p><b>Noticed:</b> the air meter tops out at 30 SCFH and our air flow runs past it. The water meter reads to 40 GPH, but our flow sits around 5, so the float barely moves.</p>
+      <p><b>Why it matters:</b> nothing looked broken. You could run the whole experiment and never notice, but then you can't report the spray flow rate and the data doesn't hold up. I caught it before those readings went into a boiling test.</p>
+      <p><b>Fixing now:</b> sizing new meters so normal flow sits mid-scale.</p>
+      <p>The same habit caught two thermocouple holes on the first block that came out at the wrong depth. I recorded where every hole actually ended up, so the data uses real sensor positions, not the drawing's.</p>
+    </div>
+  </div>
+
+  <h3>Heater block design: v1 to v2</h3>
+  <p><b>v1 (HB-7P-001)</b> is a copper block: a 2.25" flange on a 0.87" post that holds 7 cartridge heaters in 0.253" bores, 2.08" deep. Six thermocouple holes sit 0.040" below the boiling face, 60° apart, each drilled to a different depth so they read temperature at different radii. I sized the O-ring face groove for an AS568-032 Aflas ring and added 4 #4-40 mounting holes, then revised the drawing 3 times with the machinist to work around a 0.6" drilling-depth limit.</p>
+  <p><b>v2 (HB-7P-002)</b> is built for heat-flux measurement. It adds a raised 1.200" heated surface with a 16 µin Ra finish. Six surface probes still sit 0.040" below the top, and a new stack of 3 thermocouples sits at 0.150, 0.275 and 0.400" below the top on the centerline. The temperature drop down that stack gives the heat flux through 1-D conduction and an extrapolated surface temperature. The screw holes became blind holes tapped from the bottom, so none breaks into the wet side.</p>
+  <div class="gallery" style="grid-template-columns:1fr">
+    <figure><a href="img/hb_v1_drawing.jpg"><img src="img/hb_v1_drawing.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-001 of the v1 heating block with heater bores, probe holes and depth table, and O-ring groove detail" loading="lazy"></a><figcaption>v1 drawing (HB-7P-001): heater bores, 6 stepped-depth probe holes and the O-ring groove.</figcaption></figure>
+    <figure><a href="img/hb_v2_drawing_s1.jpg"><img src="img/hb_v2_drawing_s1.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 1 of the v2 heating block: hole table, raised surface, blind screw holes and O-ring detail" loading="lazy"></a><figcaption>v2 sheet 1: raised surface, hole table, blind screw holes, O-ring groove.</figcaption></figure>
+    <figure><a href="img/hb_v2_drawing_s2.jpg"><img src="img/hb_v2_drawing_s2.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 2: sections through the surface probes and the three heat-flux stack holes" loading="lazy"></a><figcaption>v2 sheet 2: surface probes plus the 3-depth heat-flux stack.</figcaption></figure>
   </div>
   <div class="vids">
-    <figure><video src="vid/spray_glass_sealant.mp4" poster="vid/spray_glass_sealant.jpg" controls muted loop playsinline preload="none" aria-label="Sam testing a glass viewing panel and sealant on the spray chamber"></video><figcaption>Testing glass panels and sealants: checking how each sealant adheres to the glass before choosing one.</figcaption></figure>
+    <figure><video src="vid/spray_glass_sealant.mp4" poster="vid/spray_glass_sealant.jpg" controls muted loop playsinline preload="none" aria-label="Testing a glass viewing panel and sealant on the spray chamber"></video><figcaption>Testing glass panels and sealants: checking how each sealant holds to the glass before choosing one.</figcaption></figure>
   </div>
-  <h3>Heater block design: v1 to v2</h3>
-  <p><b>v1 (HB-7P-001)</b> is a copper block: a 2.25" flange on a 0.87" post that holds 7 cartridge heaters in 0.253" bores, 2.08" deep. Six 1 mm thermocouple holes sit 0.040" below the boiling face, 60° apart, each drilled to a different depth so they read temperature at different radii. I sized the O-ring face groove for an AS568-032 Aflas ring (1.916–2.124" groove, 0.052" deep) and added 4 #4-40 mounting holes.</p>
-  <p><b>v2 (HB-7P-002)</b> is built for heat-flux measurement. It adds a raised 1.200" heated surface with a flat, 16 µin Ra finish. Six surface probes still sit 0.040" below the top, and a new stack of 3 thermocouples sits at 0.150, 0.275 and 0.400" below the top, all ending on the centerline. The temperature drop down that stack gives the heat flux through 1-D conduction and lets me extrapolate the surface temperature. I kept the same O-ring groove and moved the #4-40 holes to blind holes tapped from the bottom, so no screw hole breaks into the wet side.</p>
-  <div class="gallery" style="grid-template-columns:1fr">
-    <figure><a href="img/hb_v1_drawing.jpg"><img src="img/hb_v1_drawing.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-001 of the v1 heating block: top view with 7 heater bores and bolt circle, section showing flange and post, a section through the six probe holes with depth table, and O-ring groove detail" loading="lazy"></a><figcaption>v1 drawing (HB-7P-001): heater bores, 6 stepped-depth probe holes and the O-ring groove.</figcaption></figure>
-    <figure><a href="img/hb_v2_drawing_s1.jpg"><img src="img/hb_v2_drawing_s1.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 1 of the v2 heating block: hole table for 6 surface probes and 3 heat-flux stack holes, section with raised 1.200 inch surface, blind screw holes and O-ring detail" loading="lazy"></a><figcaption>v2 sheet 1: raised surface, hole table, blind screw holes, O-ring groove.</figcaption></figure>
-    <figure><a href="img/hb_v2_drawing_s2.jpg"><img src="img/hb_v2_drawing_s2.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 2: side view of the probe hole heights and sections through the surface probes and each of the three heat-flux stack holes" loading="lazy"></a><figcaption>v2 sheet 2: surface probes plus the 3-depth heat-flux stack.</figcaption></figure>
-  </div>
-  <h3>Next: how the rig will run</h3>
-  <p>The rig is built. Commissioning comes next, then I'll run the boiling-curve tests and collect and analyze the data myself. The plan:</p>
+
+  <h3>Next: how the boiling tests will run</h3>
   <ol>
-    <li><b>Heat:</b> DC power drives the 7 cartridge heaters, which heat the copper block from below. Power is stepped up one level at a time.</li>
-    <li><b>Spray:</b> nitrogen cylinders pressurize the water tank, which pushes water through the nozzle at the top of the chamber onto the heated surface.</li>
-    <li><b>Two-phase cooling:</b> as the surface heats up, the water film starts boiling and vaporizing off the surface. That phase change is what lets spray cooling carry very high heat flux.</li>
-    <li><b>Measure:</b> the thermocouples in the block log continuously. The 3-depth stack gives heat flux through 1-D conduction and an extrapolated surface temperature, and the 6 near-surface probes check how even the surface is.</li>
-    <li><b>Steady state, then step:</b> at each power level, wait until temperatures stop drifting (under 0.1 K/min), average the readings, then step up. A sudden jump in surface temperature at constant power signals critical heat flux, and power gets cut.</li>
-    <li><b>Analyze:</b> plot heat flux against surface superheat to build the boiling curve and find critical heat flux. Then repeat for different spray flow rates and water temperatures.</li>
+    <li><b>Heat:</b> DC power drives the cartridge heaters, stepped up one level at a time.</li>
+    <li><b>Spray:</b> pressurized DI water and air through the nozzle onto the heated surface.</li>
+    <li><b>Measure:</b> the thermocouple stack gives heat flux and an extrapolated surface temperature; the near-surface probes check how even the surface is.</li>
+    <li><b>Steady state, then step:</b> wait until temperatures stop drifting, average, step up. A sudden jump in surface temperature at constant power signals critical heat flux, and power gets cut.</li>
+    <li><b>Analyze:</b> plot heat flux against surface superheat to build the boiling curve, then repeat across spray flow rates. Later, a CFD model of the same rig, so the work has both simulation and experiment.</li>
   </ol>
-  <div class="lessons"><h3>What I learned</h3>
-    <ul>
-      <li>Talk to the machinist early. The 0.6" drilling limit forced a depth redesign.</li>
-      <li>Every hole that enters a wet surface needs a seal plan, so the thermocouple ports got their own high-temperature sealant.</li>
-      <li>Next: commissioning, then boiling-curve tests that feed a first-author paper for the ANS Student Conference (UC Berkeley, April 2027).</li>
-    </ul>
+
+  <h3>What this project taught me</h3>
+  <div class="learn">
+    <div><h4>Work with people better than me</h4><p>The machinist, our electrical technician and my PhD mentor each knew things I didn't. I ask early instead of guessing.</p></div>
+    <div><h4>Process and safety</h4><p>From the microchannel loop I learned a routine: the same checks before every run, so nothing outside the test changes the data.</p></div>
+    <div><h4>How I work best</h4><p>A clear goal and the trust to figure out the how, with early check-ins so there are no surprises.</p></div>
   </div>
 </section>
 <hr>
 
-<!-- 2 -->
+<!-- 2 MICROCHANNEL -->
 <section class="proj" id="microchannel">
   <span class="eyebrow">Advanced Flow and Heat Transfer Lab</span>
   <h2>Microchannel thermal-hydraulic performance</h2>
   <dl class="meta">
-    <div><dt>Role</dt><dd>Undergraduate researcher</dd></div>
+    <div><dt>Role</dt><dd>Undergraduate researcher, assisting my PI and PhD mentor</dd></div>
     <div><dt>Team</dt><dd>C. Mao, D. Tilawen, S. Li, Y. Jin</dd></div>
     <div><dt>Tools</dt><dd>NI cDAQ + DAQExpress, Phantom PCC, TSI Insight 4G</dd></div>
     <div><dt>Status</dt><dd><span class="status">NURETH-22 abstract accepted</span></dd></div>
   </dl>
   <div class="full">
-    <p>Microchannel cold plates move a lot of heat in a small space. We measure the trade-off between heat-transfer performance and pressure drop for single-phase water in straight, zigzag and S-shaped channels, and use laser micro-PIV to see how the local flow structure drives it. I work alongside my PhD mentor on both the thermal tests and the PIV.</p>
-    <figure><img src="img/mc_plates_set.jpg" alt="Three copper microchannel test plates side by side: one with straight channels split into two segments, one with continuous straight channels, and one with zigzag channels, each with inlet and outlet ports inside an O-ring groove" loading="lazy"><figcaption>Copper microchannel test plates we swap into the same loop: split straight channels (left), continuous straight channels (center), and zigzag (right). Each seals with an O-ring and feeds through tapered inlet and outlet plenums.</figcaption></figure>
+    <p>Microchannel cold plates move a lot of heat in a small space. We measure the trade-off between heat-transfer performance and pressure drop for single-phase water in straight, zigzag and S-shaped channels, and use laser micro-PIV to see how the local flow structure drives it. This high-pressure loop is where I learned the lab's run routine before taking on the spray rig.</p>
+    <figure><img src="img/mc_plates_set.jpg" alt="Three copper microchannel test plates side by side: split straight, continuous straight and zigzag channels, each inside an O-ring groove" loading="lazy"><figcaption>Copper microchannel test plates we swap into the same loop: split straight channels (left), continuous straight channels (center), and zigzag (right).</figcaption></figure>
     <div class="gallery">
-    <figure>
-      <img src="img/mc_piv_section.jpg" alt="Micro-PIV setup: steel microchannel test section with inlet and outlet fittings and RTD probes, mounted on an aluminum rail under the microscope objective" loading="lazy">
-      <figcaption>Micro-PIV station: the sealed test section with in-stream RTDs, under the microscope and camera.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/mc_daq.jpg" alt="NI cDAQ-9178 chassis with thermocouple, universal and analog input modules, wired to thermocouples, RTDs and transducers" loading="lazy">
-      <figcaption>The DAQ I wire up: an NI cDAQ chassis with thermocouple, RTD and analog-input modules.</figcaption>
-    </figure>
-    <figure>
-      <img src="img/mc_bench.jpg" alt="Lab bench with a laptop logging live data in DAQExpress in front of the flow loop, chiller and instrumentation" loading="lazy">
-      <figcaption>The test bench during a run, logging live in DAQExpress.</figcaption>
-    </figure>
-  </div>
+      <figure><img src="img/mc_mentor_setup.jpg" alt="My PhD mentor at the microchannel loop, showing me the setup steps" loading="lazy"><figcaption>My PhD mentor showing me how to set up the loop.</figcaption></figure>
+      <figure><img src="img/mc_piv_section.jpg" alt="Micro-PIV setup: steel microchannel test section with fittings and RTD probes under the microscope objective" loading="lazy"><figcaption>Micro-PIV station: the sealed test section with in-stream RTDs, under the microscope and camera.</figcaption></figure>
+      <figure><img src="img/mc_daq.jpg" alt="NI cDAQ chassis with thermocouple, universal and analog input modules" loading="lazy"><figcaption>The DAQ I wire up: thermocouple, RTD and analog-input modules.</figcaption></figure>
+      <figure><img src="img/mc_bench.jpg" alt="Lab bench with a laptop logging live data in DAQExpress in front of the flow loop" loading="lazy"><figcaption>The test bench during a run, logging live in DAQExpress.</figcaption></figure>
+    </div>
     <div class="vids">
-    <figure><video src="vid/mc_piv_setup.mp4" poster="vid/mc_piv_setup.jpg" controls muted loop playsinline preload="none" aria-label="Sam positioning the microchannel test section with its heater block under the micro-PIV microscope and camera"></video><figcaption>Mounting the microchannel test section and heater block and lining it up under the laser and camera.</figcaption></figure>
-    <figure><video src="vid/mc_daq_wiring.mp4" poster="vid/mc_daq_wiring.jpg" controls muted loop playsinline preload="none" aria-label="Sam wiring thermocouples, RTDs and the flow sensor into the NI data acquisition module"></video><figcaption>Wiring thermocouples, RTDs and the flow sensor into the NI DAQ.</figcaption></figure>
+      <figure><video src="vid/mc_piv_setup.mp4" poster="vid/mc_piv_setup.jpg" controls muted loop playsinline preload="none" aria-label="Positioning the microchannel test section under the micro-PIV microscope and camera"></video><figcaption>Mounting the test section and heater block and lining it up under the laser and camera.</figcaption></figure>
+      <figure><video src="vid/mc_daq_wiring.mp4" poster="vid/mc_daq_wiring.jpg" controls muted loop playsinline preload="none" aria-label="Wiring thermocouples, RTDs and the flow sensor into the NI data acquisition module"></video><figcaption>Wiring thermocouples, RTDs and the flow sensor into the NI DAQ.</figcaption></figure>
     </div>
     <h3>Thermal test method</h3>
     <ol>
       <li><b>Install:</b> secure the microchannel test section in the loop and connect the water lines.</li>
       <li><b>Leak check:</b> pressurize the loop pneumatically to about 1,000 psi, hold, then bleed down in a controlled way to about 50 psi.</li>
       <li><b>Vacuum and fill:</b> evacuate the loop and fill it with water so no air pockets skew the readings.</li>
-      <li><b>Heater and sensors:</b> mount the heater block with thermal paste; wire thermocouples, in-stream inlet and outlet RTDs, inlet and outlet pressure transducers and a flowmeter into an NI DAQ logged in DAQExpress.</li>
-      <li><b>Run:</b> start the pump, hold 10 °C water into the test section through the chiller heat exchanger, step through flow rates and heater powers, and record at steady state.</li>
+      <li><b>Heater and sensors:</b> mount the heater block with thermal paste; wire thermocouples, in-stream inlet and outlet RTDs, pressure transducers and a flowmeter into an NI DAQ logged in DAQExpress.</li>
+      <li><b>Run:</b> hold 10 °C water into the test section through the chiller, step through flow rates and heater powers, and record at steady state.</li>
       <li><b>Analyze:</b> with my PhD mentor, compute heat transfer coefficient vs. pressure drop for each geometry and separate real trends from sensor and test artifacts.</li>
       <li><b>Shut down:</b> drain with compressed air and clean the test section in an acetone, then IPA, ultrasonic bath.</li>
     </ol>
     <h3>Micro-PIV method</h3>
     <ol>
-      <li><b>Optical access:</b> seal the test section with an O-ring under a glass window and screw it down; start the laser warming up.</li>
+      <li><b>Optical access:</b> seal the test section with an O-ring under a glass window; warm up the laser.</li>
       <li><b>Leak check and vacuum:</b> pressure-test with compressed air, vent, then pull a vacuum before filling.</li>
-      <li><b>Seeding:</b> add tracer particles to the water so the laser sheet lights up the flow.</li>
-      <li><b>Dark setup:</b> lights off and the enclosure closed; switch the laser from standby to on at 28 A and start a new run folder in Insight 4G.</li>
-      <li><b>Timing:</b> sync the Phantom high-speed camera (Phantom Camera Control) to the laser through TSI Insight 4G, switching the camera trigger from internal to external.</li>
-      <li><b>Capture:</b> PIV runs are unheated. Flow is set by pump voltage, and inlet and outlet pressure are logged for ΔP = P<sub>in</sub> − P<sub>out</sub>. Each geometry (straight, zigzag, S-shaped) gets 4 flow cases × 150 frames at a 25 Hz pulse rate, recorded back to back (frames 0–149, 150–299, and so on). The time between laser pulses is shortened as flow speeds up so particles move a trackable distance.</li>
-      <li><b>Repeat and check:</b> record a second full set of the 4 cases to check repeatability. In the repeat set the late frames degraded, and I traced it to tracer particles settling onto the channel floor, so those frames get flagged instead of trusted.</li>
-      <li><b>Process:</b> cross-correlate the image pairs in Insight 4G to get velocity fields in each channel shape.</li>
+      <li><b>Seeding:</b> add tracer particles so the laser sheet lights up the flow.</li>
+      <li><b>Timing:</b> sync the Phantom high-speed camera to the laser through TSI Insight 4G, switching the camera trigger from internal to external; laser at 28 A.</li>
+      <li><b>Capture:</b> unheated runs; flow set by pump voltage, ΔP = P<sub>in</sub> − P<sub>out</sub> logged. Each geometry gets 4 flow cases × 150 frames at 25 Hz, with the pulse separation shortened as flow speeds up.</li>
+      <li><b>Repeat and check:</b> a second full set checks repeatability. Late frames in the repeat set degraded, and I traced it to tracer particles settling on the channel floor, so those frames get flagged instead of trusted.</li>
+      <li><b>Process:</b> cross-correlate image pairs in Insight 4G to get velocity fields in each channel shape.</li>
     </ol>
     <div class="tbl"><table>
       <thead><tr><th>Pump setting</th><th>0.7 V</th><th>1.0 V</th><th>1.5 V</th><th>2.0 V (reads ~1.8 V)</th></tr></thead>
       <tbody><tr><td>Frames</td><td class="num">0–149</td><td class="num">150–299</td><td class="num">300–449</td><td class="num">450–599</td></tr><tr><td>Pulse separation Δt</td><td class="num">12 µs</td><td class="num">8 µs</td><td class="num">5.6 µs</td><td class="num">4.2 µs</td></tr></tbody>
     </table></div>
-    <p>These measurements also give my PhD mentor ground truth for physics-informed PyTorch models, constrained by mass, momentum and energy conservation, that aim to match CFD at a fraction of the cost. I also commission the lab's two-phase flow boiling loop (vacuum, DI water fill, pressure test, startup).</p>
+    <p>These measurements also give my PhD mentor ground truth for physics-informed PyTorch models, constrained by mass, momentum and energy conservation, that aim to match CFD at a fraction of the cost.</p>
     <h3>CFD side of the project</h3>
-    <p>My PhD mentor's 3-D Ansys Fluent model of the straight-channel test section (about 6.3 million cells) predicts the flow and the temperature in the plate, and our thermocouple and micro-PIV data are what it gets checked against. I assist with that comparison. The images below show what the model resolves.</p>    <div class="gallery">
-      <figure><img src="img/mc_cfd_temp.jpg" style="aspect-ratio:auto" alt="Ansys Fluent contour of static temperature on the straight microchannel plate, cool blue in the channel region and hotter red and yellow at the edges, 313 to 612 K" loading="lazy"><figcaption>CFD (assisted): temperature on the straight-channel plate.</figcaption></figure>
-      <figure><img src="img/mc_cfd_vectors.jpg" style="aspect-ratio:auto" alt="Ansys Fluent velocity vectors on cross-sections along the straight microchannel, colored by velocity magnitude up to about 1.2 m/s" loading="lazy"><figcaption>CFD (assisted): velocity vectors along the channel, up to about 1.2 m/s.</figcaption></figure>
+    <p>My PhD mentor's 3-D Ansys Fluent model of the straight-channel test section (about 6.3 million cells) predicts the flow and plate temperature, and our thermocouple and micro-PIV data are what it gets checked against. I assist with that comparison.</p>
+    <div class="gallery">
+      <figure><img src="img/mc_cfd_temp.jpg" style="aspect-ratio:auto" alt="Ansys Fluent static temperature contour on the straight microchannel plate" loading="lazy"><figcaption>CFD (assisted): temperature on the straight-channel plate.</figcaption></figure>
+      <figure><img src="img/mc_cfd_vectors.jpg" style="aspect-ratio:auto" alt="Ansys Fluent velocity vectors along the straight microchannel, up to about 1.2 m/s" loading="lazy"><figcaption>CFD (assisted): velocity vectors along the channel, up to about 1.2 m/s.</figcaption></figure>
     </div>
   </div>
   <div class="lessons"><h3>Publication</h3>
@@ -261,31 +336,33 @@ footer{font-size:.85rem;color:var(--muted)}
 </section>
 <hr>
 
-<!-- 3 -->
+<!-- 3 COLD PLATE -->
 <section class="proj" id="coldplate">
   <span class="eyebrow">CFD project</span>
-  <h2>Liquid cold plate for a GPU-scale heat source</h2>
+  <h2>I taught myself CFD: a liquid cold plate for a 1,000 W chip</h2>
   <dl class="meta">
     <div><dt>Role</dt><dd>Solo project, self-taught</dd></div>
     <div><dt>Year</dt><dd>2026</dd></div>
     <div><dt>Tools</dt><dd>Ansys Icepak (Electronics Desktop)</dd></div>
     <div><dt>Status</dt><dd><span class="status prog">v1 solved · flow sweep in progress</span></dd></div>
   </dl>
+  <p>CFD (computational fluid dynamics) tests a design on the computer before you build it. This design is a cold plate: a copper block with tiny water channels inside. A chip underneath makes heat, and cool water through the channels carries it away. The simulation shows how hot the chip gets, so designs can be compared before anyone spends money on hardware. My model: an 80 × 80 mm copper plate with 30 one-millimeter fins and 31 water channels over a 50 × 50 mm heat source.</p>
+  <figure><img src="img/cp_geometry.png" alt="Cold plate model: top view of the water channels in the plate, and the chip block underneath that heats it" loading="lazy"><figcaption>Left: water channels in the plate. Right: the chip underneath that heats it.</figcaption></figure>
   <div class="two">
     <div class="col">
-      <p>AI servers push 500 to 1,000 W through a single chip. I taught myself Ansys Icepak and built a conjugate heat transfer model of a copper cold plate: an 80 × 80 mm plate with 30 one-millimeter fins and 31 water channels over a 50 × 50 mm heat source, meshed at about 660k cells with local refinement in the channels.</p>
-      <h3>Approach</h3>
-      <ul>
-        <li>Baseline case: 500 W, 25 °C water at 1 L/min.</li>
-        <li>Realistic case: 1,000 W with 40 °C inlet water, closer to a real data center loop.</li>
-        <li>Checked the solution by closing the energy balance (999.99 W out of 1,000 W) and watching monitor points, not just residuals.</li>
-        <li>Started the flow sweep: raising the flow from 1.0 to 1.5 L/min dropped the chip from 84.8 to 78.7 °C, at the cost of more pumping pressure.</li>
-        <li>In progress: a three-mesh independence study (coarse, 660k baseline, fine) to confirm the peak temperature holds. Next: finish the sweep up to 3 L/min and try 0.5 mm channels to keep the chip well under an 85 °C target.</li>
-      </ul>
+      <h3>How I built it</h3>
+      <ol>
+        <li><b>Geometry:</b> copper base, walls, lid, 30 fins, a 1,000 W chip and a water block that fills the channels.</li>
+        <li><b>Materials:</b> copper for the plate and fins, water for the coolant; object priority set so the fins cut through the water.</li>
+        <li><b>Inlet, outlet, heat:</b> 40 °C water in one side, pressure outlet on the other, chip as the heat source.</li>
+        <li><b>Mesh:</b> about 660k cells, refined to 0.125 mm across the 1 mm channels.</li>
+        <li><b>Validate:</b> Icepak's model, mesh and boundary check, 0 errors.</li>
+        <li><b>Solve:</b> laminar, steady conjugate heat transfer; converged only when monitors went flat and the energy balance closed (999.99 of 1,000 W into the water).</li>
+      </ol>
     </div>
     <figure>
-      <img src="img/cold_plate_v1.png" alt="Top view and cross-section of the v1 cold plate: 80 by 80 mm copper plate, 30 fins and 31 channels 1 mm wide, 50 by 50 mm chip underneath, water in at the bottom and out at the top">
-      <figcaption>Model geometry for v1: top view with the lid removed, and the channel cross-section.</figcaption>
+      <img src="img/cold_plate_v1.png" alt="Top view and cross-section of the v1 cold plate: 80 by 80 mm copper plate, 31 channels 1 mm wide, 50 by 50 mm chip underneath" loading="lazy">
+      <figcaption>v1 geometry: top view with the lid removed, and the channel cross-section.</figcaption>
     </figure>
   </div>
   <div class="tbl"><table>
@@ -295,63 +372,113 @@ footer{font-size:.85rem;color:var(--muted)}
       <tr><td>Realistic</td><td class="num">1,000 W</td><td class="num">40 °C</td><td class="num">1.0</td><td class="num">84.8</td><td class="num">0.045</td><td class="num">120</td></tr>
       <tr><td>Realistic, higher flow</td><td class="num">1,000 W</td><td class="num">40 °C</td><td class="num">1.5</td><td class="num">78.7</td><td class="num">0.039</td><td class="num">~200</td></tr>
     </tbody></table></div>
-  <h3>Model build and checks</h3>
-  <ol>
-    <li>Built the geometry from primitives: copper base, side walls, lid, 30 fins, a 50 × 50 mm, 1,000 W chip, and a water block (Water at 320 K) that fills the channels.</li>
-    <li>Set object priority so the copper fins cut through the coolant, then assigned a velocity or mass-flow inlet at 40 °C and a pressure outlet.</li>
-    <li>Meshed with a separate refined region on the coolant (0.125 mm max element across the 1 mm channels) and a coarser global mesh, about 660k cells total.</li>
-    <li>Solved laminar, steady conjugate flow and heat transfer, with monitor points on the chip, inlet and outlet.</li>
-    <li>Called a run converged only when the monitor temperatures went flat and the energy balance closed (heat out of the water within 0.1% of the 1,000 W input), then read pressure drop from a surface-average fields summary.</li>
-  </ol>
+  <p><b>Result:</b> raising flow from 1.0 to 1.5 L/min cut the peak chip temperature by 6.1 °C, at the cost of more pumping pressure. In progress: a three-mesh independence study and a sweep up to 3 L/min.</p>
   <div class="gallery">
-    <figure><img src="img/cp_model.jpg" alt="Icepak model of the cold plate with the lid hidden: cyan water block filling the channels between copper fins on a copper base"><figcaption>Fins and water block in Icepak.</figcaption></figure>
-    <figure><img src="img/cp_mesh_top.jpg" alt="Mesh view of the cold plate base with the 50 by 50 mm chip footprint in the middle"><figcaption>Mesh on the base and chip footprint.</figcaption></figure>
-    <figure><img src="img/cp_monitors.jpg" style="object-fit:contain;background:#fff" alt="Temperature monitor plot: chip around 82 °C and outlet around 57 °C for 500 iterations, then both step down when flow is raised at iteration 500"><figcaption>Monitors flatten, then step down when flow goes from 1.0 to 1.5 L/min.</figcaption></figure>
-    <figure><img src="img/cp_residuals.jpg" style="object-fit:contain;background:#fff" alt="Residual plot for continuity, velocity and energy over 1,000 iterations, with a restart at iteration 500"><figcaption>Residuals for the same two-stage run.</figcaption></figure>
+    <figure><img src="img/cp_model.jpg" alt="Icepak model with the lid hidden: water block between copper fins on a copper base" loading="lazy"><figcaption>Fins and water block in Icepak.</figcaption></figure>
+    <figure><img src="img/cp_mesh_top.jpg" alt="Mesh on the cold plate base with the chip footprint in the middle" loading="lazy"><figcaption>Mesh on the base and chip footprint.</figcaption></figure>
+    <figure><img src="img/cp_monitors.jpg" style="object-fit:contain;background:#fff" alt="Temperature monitors flatten, then step down when flow is raised at iteration 500" loading="lazy"><figcaption>Monitors flatten, then step down when flow goes from 1.0 to 1.5 L/min.</figcaption></figure>
+    <figure><img src="img/cp_residuals.jpg" style="object-fit:contain;background:#fff" alt="Residuals over 1,000 iterations with a restart at iteration 500" loading="lazy"><figcaption>Residuals for the same two-stage run.</figcaption></figure>
   </div>
   <figure>
-    <img src="img/cp_mesh_channels.jpg" alt="Cross-section of the mesh showing fine cells inside the water channels between coarser copper fins and base">
-    <figcaption>Cross-section: the refined coolant mesh puts several cells across each 1 mm channel while the copper stays coarse.</figcaption>
+    <img src="img/cp_mesh_channels.jpg" alt="Mesh cross-section with fine cells inside the water channels and coarser copper" loading="lazy">
+    <figcaption>Cross-section: several cells across each 1 mm channel while the copper stays coarse.</figcaption>
   </figure>
+  <div class="lessons"><h3>Why I learned it</h3>
+    <p>Next I plan to model my real spray cooling rig in CFD. It's a hard problem, but most papers do either simulation or experiment, and I'd have both on the same rig.</p>
+  </div>
 </section>
 <hr>
 
-<!-- 4 -->
+<!-- 4 ASME -->
 <section class="proj" id="asme">
   <span class="eyebrow">American Society of Mechanical Engineers · EFx team</span>
-  <h2>Multi-function ladder-climbing robot</h2>
+  <h2>ASME competition team, two seasons</h2>
   <dl class="meta">
-    <div><dt>Role</dt><dd>Running-gear lead and concept lead</dd></div>
-    <div><dt>Season</dt><dd>2026–27</dd></div>
-    <div><dt>Tools</dt><dd>SolidWorks, Bambu Lab 3D printer, Arduino</dd></div>
+    <div><dt>Role</dt><dd>Running-gear lead; climb concept owner</dd></div>
+    <div><dt>Seasons</dt><dd>2025–26 and 2026–27</dd></div>
+    <div><dt>Tools</dt><dd>SolidWorks, Bambu Lab + Orca Slicer, Arduino</dd></div>
     <div><dt>Status</dt><dd><span class="status prog">Prototyping</span></dd></div>
   </dl>
+  <p>I picked a smaller build team over bigger ones like racing on purpose: on a smaller team, one person can own a whole system.</p>
   <div class="two">
+    <figure><img src="img/asme_tracks.jpg" alt="3D-printed track running gear with sprockets and printed links" loading="lazy"><figcaption>Last season: the 3D-printed track running gear I built and tested.</figcaption></figure>
     <div class="col">
-      <p>This season's competition robot has to do several jobs: drive, climb a ladder, and launch bean bags and plastic balls. My subsystem is the running gear and the climbing hardware: the mecanum-wheel drive, the claws that latch onto the ladder, and the linear actuators that tilt the robot up so the claws can reach the rungs.</p>
-      <h3>What I did</h3>
+      <span class="eyebrow">Last season · 2025–26</span>
+      <h3>3D-printed excavator, EFx Dallas</h3>
       <ul>
-        <li>Led concept generation for the climbing approach as the team's ideas person.</li>
-        <li>Ran the force and stroke calculations to tilt the robot, and selected the linear actuators from them.</li>
-        <li>Designed the clamps that mount the actuators to the chassis in SolidWorks, and placed them in the full robot assembly.</li>
-        <li>3D-printed prototype actuator mounts and parts on the team’s Bambu Lab printer so the team can test fit and motion before final fabrication.</li>
-        <li>In progress: programming an Arduino to drive the tilt actuators from the driver’s controller.</li>
+        <li>Led prototyping, assembly and testing of the running gear.</li>
+        <li>Traced failures to root cause with the design teams; we made 2 major design changes.</li>
+        <li>Designed a 3D-printed bearing that fixed a rotation failure and improved rotation by 56%.</li>
+        <li>Printed parts through Orca Slicer on Bambu Lab printers to additive-manufacturing standards.</li>
       </ul>
     </div>
-    <figure>
-      <img src="img/asme_robot.jpg" alt="SolidWorks assembly of the robot: rectangular chassis on four mecanum wheels, two linear actuators on clamp mounts angled up from the chassis, and two claw latches at the front">
-      <figcaption>Current SolidWorks assembly: mecanum drive, two tilt actuators on my chassis clamps, and the ladder claws at the front.</figcaption>
-    </figure>
+  </div>
+  <div class="two">
+    <div class="col">
+      <span class="eyebrow">This season · 2026–27</span>
+      <h3>Multi-purpose robot: drive, climb a ladder, launch</h3>
+      <ul>
+        <li>I own the climbing idea: tilting up to reach the ladder, grabbing the rungs, and staying stable on it.</li>
+        <li>Make the design calls on the mecanum drive and the ladder claws.</li>
+        <li>Chose the linear actuators from hand calcs on claw reach and tilt angle.</li>
+        <li>CAD'd the actuator clamps and mounting plates for the chassis, and 3D-printed prototype parts to test fit and motion.</li>
+        <li>Next: learning Arduino to run the actuators from the driver's controller.</li>
+      </ul>
+    </div>
+    <figure><img src="img/asme_robot.jpg" alt="SolidWorks assembly: chassis on four mecanum wheels, two linear actuators on clamp mounts, claw latches at the front" loading="lazy"><figcaption>Current SolidWorks assembly: mecanum drive, tilt actuators on my chassis clamps, ladder claws at the front.</figcaption></figure>
+  </div>
+  <h3>From idea to CAD</h3>
+  <div class="flow">
+    <figure><span class="lbl">Brainstorm</span><img src="img/asme_whiteboard_climb.jpg" alt="Whiteboard sketch of the robot tilting from the ground to the rungs, with a 30 degree minimum angle and open questions" loading="lazy"><figcaption>Climbing ideas, from ground to rungs.</figcaption></figure>
+    <figure><span class="lbl">Layout</span><img src="img/asme_whiteboard_top.jpg" alt="Whiteboard top view of the chassis with claws and actuator mounts" loading="lazy"><figcaption>Top view of claws and mounts.</figcaption></figure>
+    <figure><span class="lbl">Hand calcs</span><img src="img/asme_hand_calcs.jpg" alt="Whiteboard hand calculations of tilt angle and actuator reach, about 45 to 53 degrees" loading="lazy"><figcaption>Tilt angle and actuator reach.</figcaption></figure>
+  </div>
+  <div class="lessons"><h3>What I learned</h3>
+    <ul><li>Seek to understand, then to be understood.</li><li>Own the full cycle, from brainstorm to testing.</li><li>Keep it buildable; don't overcomplicate.</li></ul>
+  </div>
+</section>
+<hr>
+
+<!-- 5 LEADERSHIP + INDUSTRY -->
+<section class="proj" id="more">
+  <span class="eyebrow">Leadership and industry</span>
+  <h2>Clubs and internship</h2>
+  <div class="org">
+    <h3>MU Music Production Club <small>President · 2023 to now</small></h3>
+    <p>Music production is what I'm most skilled at outside engineering, so it's where I could help the most. We build a community for music makers on campus and raise everyone's production skills. I ran it like a small business: formed it as a legal entity, raised $4,000+, led weekly technical presentations, organized a trip to the Winter Music Conference in Miami, and ran 4 concerts for 300+ attendees.</p>
+    <div class="gallery">
+      <figure><img src="img/lead_music_dj.jpg" style="aspect-ratio:4/3" alt="DJing at a Music Production Club event" loading="lazy"><figcaption>DJing at our event, Nov 2025.</figcaption></figure>
+      <figure><img src="img/lead_music_poster.jpg" style="aspect-ratio:4/3" alt="Event poster signed by everyone who worked on the show" loading="lazy"><figcaption>A poster I designed, signed by everyone who made the show happen.</figcaption></figure>
+    </div>
+  </div>
+  <div class="org">
+    <h3>SASE, Society of Asian Scientists and Engineers <small>Vice President · 2023 to now</small></h3>
+    <p>I led events and conference trips, owning carpools, housing, budgets, negotiations and receipts; coordinated communications with alumni and faculty; and ran cultural and professional panels for engineering students.</p>
+    <div class="gallery">
+      <figure><img src="img/lead_sase_national.jpg" style="aspect-ratio:4/3" alt="SASE members at the National Conference in Pittsburgh" loading="lazy"><figcaption>SASE National Conference, Pittsburgh, Oct 2025.</figcaption></figure>
+      <figure><img src="img/lead_sase_alumni.jpg" style="aspect-ratio:4/3" alt="Alumni industry speakers event" loading="lazy"><figcaption>Alumni industry speakers event, Nov 2026.</figcaption></figure>
+    </div>
+  </div>
+  <div class="org">
+    <h3>Burnout Mugs <small>Intern · Summer 2025, about a month</small></h3>
+    <p>A small B2B company founded by one of my professors. Their mug uses a proprietary material between its two walls to cool a very hot drink to drinking temperature quickly. They walked me through the business and the manufacturing process start to finish, then put me on the laser engraver putting logos on mugs, where I worked on making that step run as efficiently as I could. My first look inside a real production process.</p>
   </div>
 </section>
 <hr>
 
 <section class="proj" id="talks">
-  <h2>Papers and presentations</h2>
+  <h2>Education, papers and presentations</h2>
+  <div class="facts">
+    <div><b>Degree</b>B.S. Mechanical Engineering, University of Missouri, May 2027</div>
+    <div><b>Research</b>Undergraduate Research Fellowship, Advanced Flow and Heat Transfer Lab (Dr. Yue Jin)</div>
+    <div><b>Mentorship</b>St. Louis Regional Business Council mentee, mentored by a Boeing engineer</div>
+    <div><b>Credentials</b>UMKC APEX AI/ML credential · FE exam planned spring 2027</div>
+    <div><b>Memberships</b>American Nuclear Society (ANS) · ASME</div>
+  </div>
   <ul>
     <li><b>NURETH-22</b> (American Nuclear Society): co-author, microchannel thermal-hydraulics abstract accepted. Attending August 2027.</li>
-    <li><b>ANS Student Conference</b>, UC Berkeley, April 2027: first-author spray cooling boiling paper in preparation.</li>
-    <li><b>University of Missouri Fall Research Day</b>, December 2026: research presentation scheduled.</li>
+    <li><b>ANS Student Conference</b>, UC Berkeley, April 2027: first-author spray cooling paper planned.</li>
+    <li><b>University of Missouri Fall Research Day</b>, December 2026: research presentation.</li>
   </ul>
 </section>
 
