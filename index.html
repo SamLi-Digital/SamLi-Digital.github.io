@@ -216,7 +216,6 @@ footer{font-size:.85rem;color:var(--muted)}
       <div class="stepimgs">
         <figure><img src="img/spray_hand_sketch.jpg" alt="Hand sketch of the heating block on graph paper: flange, post and thermocouple hole positions" loading="lazy"><figcaption>My first hand sketch.</figcaption></figure>
         <figure><img src="img/spray_block_mill.jpg" alt="Copper heating block clamped in the mill vise next to my printed drawing" loading="lazy"><figcaption>The block in the mill, next to my drawing.</figcaption></figure>
-        <figure><img src="img/spray_machinist.jpg" alt="The machinist drilling thermocouple holes in the copper block on a manual mill" loading="lazy"><figcaption>The machinist drilling my thermocouple holes.</figcaption></figure>
       </div>
       <div><span class="dur">About 2 weeks</span><h4>Redesigned the heating block</h4>
         <ul><li>Started from hand sketches, then CAD in SolidWorks.</li><li>New copper block with 6 thermocouple holes at stepped depths, so we can extrapolate surface temperature.</li><li>Added an O-ring face groove and picked an Aflas O-ring rated for heat and water.</li><li>Made drawings to the shop's limits and worked with the machinist to build it.</li></ul></div>
@@ -278,14 +277,26 @@ footer{font-size:.85rem;color:var(--muted)}
     </div>
   </div>
 
+  <h3>The heating block, from shop to rig</h3>
+  <p>The machine shop couldn't drill the probe holes as deep as I first designed, so I reworked the hole depths and size with the machinist across 3 drawing revisions, without changing the flange. When the part came back, I mapped where every hole actually ended up.</p>
+  <div class="gallery">
+    <figure><img src="img/spray_block_machined.jpg" alt="Freshly machined copper heater block with 7 heater bores and an O-ring in its groove, on the shop table" loading="lazy"><figcaption>Fresh from the shop: 7 heater bores and the O-ring seated in its groove.</figcaption></figure>
+    <figure><img src="img/spray_block_mill.jpg" alt="Copper block clamped in the mill vise next to the printed drawing" loading="lazy"><figcaption>In the mill for the thermocouple holes, with my drawing beside it.</figcaption></figure>
+    <figure><img src="img/spray_machinist.jpg" alt="Machinist drilling thermocouple holes in the copper block on a manual mill" loading="lazy"><figcaption>The machinist drilling the probe holes I specified.</figcaption></figure>
+    <figure><img src="img/hb_as_machined_map.jpg" alt="Hand-drawn top-view map of the thermocouple holes with angles and measured depths, two holes crossed out" loading="lazy"><figcaption>My as-machined hole map: angle and depth of each hole, with the two off-depth holes crossed out.</figcaption></figure>
+    <figure><img src="img/spray_surface.jpg" alt="Round copper boiling surface mounted flush in the chamber floor, wet from spray" loading="lazy"><figcaption>Installed: the copper surface flush in the chamber floor.</figcaption></figure>
+  </div>
   <h3>Heater block design: v1 to v2</h3>
   <p><b>v1 (HB-7P-001)</b> is a copper block: a 2.25" flange on a 0.87" post that holds 7 cartridge heaters in 0.253" bores, 2.08" deep. Six thermocouple holes sit 0.040" below the boiling face, 60° apart, each drilled to a different depth so they read temperature at different radii. I sized the O-ring face groove for an AS568-032 Aflas ring and added 4 #4-40 mounting holes, then revised the drawing 3 times with the machinist to work around a 0.6" drilling-depth limit.</p>
   <p><b>v2 (HB-7P-002)</b> is built for heat-flux measurement. It adds a raised 1.200" heated surface with a 16 µin Ra finish. Six surface probes still sit 0.040" below the top, and a new stack of 3 thermocouples sits at 0.150, 0.275 and 0.400" below the top on the centerline. The temperature drop down that stack gives the heat flux through 1-D conduction and an extrapolated surface temperature. The screw holes became blind holes tapped from the bottom, so none breaks into the wet side.</p>
+  <details>
+    <summary style="cursor:pointer;font-weight:600">Show the SolidWorks drawings (v1 and v2)</summary>
   <div class="gallery" style="grid-template-columns:1fr">
     <figure><a href="img/hb_v1_drawing.jpg"><img src="img/hb_v1_drawing.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-001 of the v1 heating block with heater bores, probe holes and depth table, and O-ring groove detail" loading="lazy"></a><figcaption>v1 drawing (HB-7P-001): heater bores, 6 stepped-depth probe holes and the O-ring groove.</figcaption></figure>
     <figure><a href="img/hb_v2_drawing_s1.jpg"><img src="img/hb_v2_drawing_s1.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 1 of the v2 heating block: hole table, raised surface, blind screw holes and O-ring detail" loading="lazy"></a><figcaption>v2 sheet 1: raised surface, hole table, blind screw holes, O-ring groove.</figcaption></figure>
     <figure><a href="img/hb_v2_drawing_s2.jpg"><img src="img/hb_v2_drawing_s2.jpg" style="aspect-ratio:auto;object-fit:contain" alt="SolidWorks drawing HB-7P-002 sheet 2: sections through the surface probes and the three heat-flux stack holes" loading="lazy"></a><figcaption>v2 sheet 2: surface probes plus the 3-depth heat-flux stack.</figcaption></figure>
   </div>
+  </details>
   <div class="vids">
     <figure><video src="vid/spray_glass_sealant.mp4" poster="vid/spray_glass_sealant.jpg" controls muted loop playsinline preload="none" aria-label="Testing a glass viewing panel and sealant on the spray chamber"></video><figcaption>Testing glass panels and sealants: checking how each sealant holds to the glass before choosing one.</figcaption></figure>
   </div>
