@@ -222,14 +222,21 @@ footer{font-size:.85rem;color:var(--muted)}
         <figure><img src="img/spray_junction_box.jpg" alt="Heater junction box with ring terminals landed on a terminal block and leads running out" loading="lazy"><figcaption>The heater junction box.</figcaption></figure>
       </div>
       <div><span class="dur">About 1 week</span><h4>Powered the heaters, with our electrical technician</h4>
-        <ul><li>Explained to the lab's electrical technician what the heaters needed.</li><li>The technician directed the wiring; I helped crimp ring terminals onto the heater leads.</li><li>Landed on a terminal block, jumpered in parallel, with leads out to the DC power supply.</li></ul></div>
+        <ul><li>Explained to the lab's electrical technician what the heaters needed.</li><li>The technician directed the wiring; I helped crimp ring terminals onto the heater leads.</li><li>Landed on a terminal block, jumpered in parallel, with leads out to a Magna-Power SL series DC power supply.</li></ul></div>
     </li>
   </ol>
 
   <div class="mission" style="background:var(--copper-soft)">
     <span class="eyebrow" style="color:var(--copper)">Right now · Dec 2026</span>
-    <h3>Getting data collection working on the NI DAQ</h3>
-    <p>With the spray running, I'm now setting up data collection: the block's thermocouples feed an NI cDAQ chassis logged in DAQExpress. I'm troubleshooting both the hardware (thermocouple connections and channel setup) and the software (getting clean, steady readings logged), so the first boiling runs produce data we can trust.</p>
+    <div class="two">
+      <div class="col">
+        <h3>Getting data collection working on the NI DAQ</h3>
+        <p>With the spray running, I'm moving data collection onto my own laptop. The block's thermocouples land on NI thermocouple modules in an NI cDAQ-9184 chassis, connected over direct Ethernet and logged in NI FlexLogger with NI-DAQmx.</p>
+        <p>The hardware side is wired, and NI MAX finds the chassis on the network. Adding it fails with a hostname-lookup error (-201401), and Hardware Manager can't reach it, so I'm working through the network side: link-local IP setup, firewall rules and the chassis reservation.</p>
+        <p>In progress. The goal is clean, steady readings logged before the first boiling runs.</p>
+      </div>
+      <figure><img src="img/spray_daq.jpg" alt="Thermocouple leads running from the copper block in the spray chamber to two NI thermocouple modules in an NI cDAQ-9184 chassis, connected by Ethernet cable" loading="lazy"><figcaption>Thermocouple leads from the copper block into the NI cDAQ-9184 and its thermocouple modules.</figcaption></figure>
+    </div>
   </div>
 
   <h3>Problems I spotted, and how I fixed them</h3>
